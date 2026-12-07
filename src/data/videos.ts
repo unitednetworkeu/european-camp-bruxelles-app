@@ -153,8 +153,8 @@ export const videos: Video[] = [
     youtubeId: '',
     deepDive: [
       {
-        it: 'Il Manneken Pis, “l’omino che fa pipì”, è una fontana di bronzo realizzata nel 1619 dallo scultore Jérôme Duquesnoy il Vecchio, al posto di una statuetta più antica. Per la sua fama è stato rubato e danneggiato più volte: per questo dal 1965 all’angolo della strada c’è una copia, mentre l’originale è custodito al Museo della Città, nella Maison du Roi sulla Grand-Place.',
-        en: 'The Manneken Pis, “the little peeing man”, is a bronze fountain made in 1619 by the sculptor Jérôme Duquesnoy the Elder, replacing an older figure. Because of its fame it has been stolen and damaged several times: so since 1965 a copy has stood on the street corner, while the original is kept in the Brussels City Museum, in the Maison du Roi on the Grand-Place.',
+        it: 'Il Manneken Pis, “l’omino che fa pipì”, è una fontana di bronzo alta appena 61 centimetri. La statua risale al 1619 ed è opera dello scultore Jérôme Duquesnoy il Vecchio, che sostituì una statuetta più antica. Per la sua fama è stato rubato e danneggiato più volte nel corso dei secoli, ed è diventato uno dei simboli più fotografati di Bruxelles.',
+        en: 'The Manneken Pis, “the little peeing man”, is a bronze fountain just 61 centimetres tall. The statue dates from 1619 and is the work of the sculptor Jérôme Duquesnoy the Elder, who replaced an older figure. Because of its fame it has been stolen and damaged several times over the centuries, and it has become one of the most photographed symbols of Brussels.',
       },
       {
         it: 'Sulla sua origine circolano molte leggende: un bambino che spegne la miccia di una bomba facendo pipì, un piccolo principe che fa pipì sulle truppe nemiche… Nessuna è provata, ma tutte raccontano lo spirito di Bruxelles: ironico, ribelle e un po’ irriverente. Il Manneken Pis ha un guardaroba di oltre mille costumi, molti regalati da Paesi, città e associazioni di tutto il mondo, e viene vestito secondo un calendario ufficiale.',
@@ -163,7 +163,6 @@ export const videos: Video[] = [
     ],
     keyDates: [
       { year: '1619', text: { it: 'La statua di Jérôme Duquesnoy', en: 'Jérôme Duquesnoy’s statue' } },
-      { year: '1965', text: { it: 'All’angolo arriva la copia; l’originale va al museo', en: 'A copy goes on the corner; the original goes to the museum' } },
       { year: '1987', text: { it: 'Arriva una “sorellina”: Jeanneke Pis', en: 'A “little sister” arrives: Jeanneke Pis' } },
     ],
     didYouKnow: {
@@ -186,10 +185,10 @@ export const videos: Video[] = [
         why: { it: 'Una statuetta piccolissima, ma famosissima.', en: 'A tiny statue, but a very famous one.' },
       },
       {
-        q: { it: 'Dove si trova la statua originale del 1619?', en: 'Where is the original 1619 statue?' },
-        options: [{ it: 'All’angolo di rue de l’Étuve', en: 'On the corner of Rue de l’Étuve' }, { it: 'Al Museo della Città, sulla Grand-Place', en: 'In the City Museum, on the Grand-Place' }, { it: 'Al Parlamento Europeo', en: 'At the European Parliament' }],
+        q: { it: 'A quando risale la statua del Manneken Pis?', en: 'When does the Manneken Pis statue date from?' },
+        options: [{ it: '1302', en: '1302' }, { it: '1619', en: '1619' }, { it: '1958', en: '1958' }],
         answer: 1,
-        why: { it: 'All’angolo, dal 1965, c’è una copia.', en: 'Since 1965 there has been a copy on the corner.' },
+        why: { it: 'Opera di Jérôme Duquesnoy il Vecchio.', en: 'The work of Jérôme Duquesnoy the Elder.' },
       },
       {
         q: { it: 'Quanti costumi possiede il Manneken Pis?', en: 'How many costumes does the Manneken Pis own?' },
@@ -331,8 +330,8 @@ export const videos: Video[] = [
         en: 'Bruges, in Flanders north-west of Brussels, is one of the best-preserved medieval cities in Europe: its historic centre has been a UNESCO World Heritage Site since 2000. It is called the “Venice of the North” because of its canals, which in the Middle Ages were the heart of trade: goods arrived from all over Europe, and Italian, German and English merchants lived and worked side by side.',
       },
       {
-        it: 'La leggenda dei cigni risale al 1488. I cittadini di Bruges si ribellarono a Massimiliano d’Asburgo e lo tennero prigioniero; il suo consigliere Pieter Lanchals fu giustiziato. Il cognome Lanchals ricorda “lange hals”, collo lungo, e nel suo stemma c’era un cigno. Si racconta che Massimiliano, tornato al potere, abbia condannato gli abitanti di Bruges a mantenere per sempre dei cigni sui canali. La storia vera è discussa, ma i cigni sono rimasti, e la città se ne prende cura ancora oggi.',
-        en: 'The swan legend goes back to 1488. The citizens of Bruges rebelled against Maximilian of Habsburg and held him prisoner; his adviser Pieter Lanchals was executed. The name Lanchals recalls “lange hals”, long neck, and his coat of arms featured a swan. The story goes that Maximilian, back in power, condemned the people of Bruges to keep swans on their canals forever. The true history is debated, but the swans have stayed, and the city still looks after them today.',
+        it: 'La leggenda dei cigni risale al 1488. I cittadini di Bruges si ribellarono a Massimiliano d’Asburgo e lo tennero prigioniero; il suo consigliere Pieter Lanchals fu giustiziato. Il cognome Lanchals ricorda “lange hals”, collo lungo, e nel suo stemma c’era un cigno. Si racconta che Massimiliano, tornato al potere, abbia condannato gli abitanti a mantenere per sempre dei cigni sui canali della città. La storia vera è discussa, ma i cigni sono rimasti, e la città se ne prende cura ancora oggi.',
+        en: 'The swan legend goes back to 1488. The citizens of Bruges rebelled against Maximilian of Habsburg and held him prisoner; his adviser Pieter Lanchals was executed. The name Lanchals recalls “lange hals”, long neck, and his coat of arms featured a swan. The story goes that Maximilian, back in power, condemned the inhabitants to keep swans on the city’s canals forever. The true history is debated, but the swans have stayed, and the city still looks after them today.',
       },
     ],
     keyDates: [
