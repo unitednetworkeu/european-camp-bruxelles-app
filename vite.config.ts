@@ -40,7 +40,7 @@ export default defineConfig(({ mode }) => ({
                 urlPattern: ({ url }) => url.pathname.startsWith('/video/'),
                 handler: 'CacheFirst',
                 options: {
-                  cacheName: 'muner-video',
+                  cacheName: 'ecb-video',
                   rangeRequests: true,
                   expiration: { maxEntries: 40, maxAgeSeconds: 60 * 60 * 24 * 180 },
                   cacheableResponse: { statuses: [200] },
@@ -50,7 +50,7 @@ export default defineConfig(({ mode }) => ({
                 urlPattern: ({ url }) => url.pathname.startsWith('/audio/'),
                 handler: 'CacheFirst',
                 options: {
-                  cacheName: 'muner-audio',
+                  cacheName: 'ecb-audio',
                   rangeRequests: true,
                   expiration: { maxEntries: 400, maxAgeSeconds: 60 * 60 * 24 * 180 },
                   cacheableResponse: { statuses: [200] },
