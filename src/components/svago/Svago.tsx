@@ -61,7 +61,7 @@ function useTimer(running: boolean) {
 // ---------- elenco giochi ----------
 const games = [
   { to: '/svago/quiz-ue', e: '🇪🇺', t: { it: 'Quiz sul Parlamento Europeo', en: 'European Parliament quiz' }, d: { it: 'Pronto per l’emiciclo?', en: 'Ready for the hemicycle?' } },
-  { to: '/svago/bandiere', e: '🏳️', t: { it: 'Bandiere d’Europa', en: 'Flags of Europe' }, d: { it: 'A tempo, come un vero delegato', en: 'Against the clock, like a real delegate' } },
+  { to: '/svago/bandiere', e: '🏳️', t: { it: 'Bandiere d’Europa', en: 'Flags of Europe' }, d: { it: 'A tempo, come un vero deputato', en: 'Against the clock, like a real MEP' } },
   { to: '/svago/mappa', e: '🗺️', t: { it: 'Metti la capitale sulla mappa', en: 'Put the capital on the map' }, d: { it: 'Dov’è Lubiana? E Strasburgo?', en: 'Where’s Ljubljana? And Strasbourg?' } },
   { to: '/svago/cruciverba', e: '✏️', t: { it: 'Cruciverba', en: 'Crosswords' }, d: { it: 'Bruges, Gand e l’Unione Europea', en: 'Bruges, Ghent and the European Union' } },
   { to: '/svago/puzzle', e: '🧩', t: { it: 'Puzzle d’autore', en: 'Masterpiece puzzles' }, d: { it: 'Bruegel, Memling, Van Eyck', en: 'Bruegel, Memling, Van Eyck' } },
