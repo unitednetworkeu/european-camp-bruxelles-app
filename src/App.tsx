@@ -49,7 +49,7 @@ function Shell({ children }: { children: ReactNode }) {
     <div className="mx-auto flex min-h-screen max-w-xl flex-col">
       <header className="sticky top-0 z-10 flex items-center justify-between bg-navy px-4 py-1.5 text-white shadow">
         <Link to="/" className="flex items-center gap-3" aria-label="European Camp Bruxelles – Home">
-          <img src="/logo.png" alt="European Camp Bruxelles" width={160} height={45} className="h-[45px] w-auto" />
+          <img src="/logo.png" alt="European Camp Bruxelles" width={108} height={45} className="h-[45px] w-auto drop-shadow" />
           <span className="hidden text-xs text-white/70 sm:inline">{t(ui.appTitle)}</span>
         </Link>
         <LangSwitch />
@@ -77,7 +77,7 @@ function LangGate() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-8 bg-navy px-6 text-center text-white">
       <div>
-        <img src="/logo-large.png" alt="European Camp Bruxelles" width={300} height={300} className="mx-auto w-64 max-w-full" />
+        <img src="/logo-large.png" alt="European Camp Bruxelles" width={300} height={124} className="mx-auto w-80 max-w-full drop-shadow-lg" />
         <div className="mt-4 text-white/70">Bruxelles · Bruges · Gand · 2027</div>
       </div>
       <div className="w-full max-w-xs space-y-3">
