@@ -55,8 +55,8 @@ const tx = {
   // visite a piedi in città
   cityRoom: { it: 'Dove sei?', en: 'Where are you?' },
   cityNotFound: { it: 'Nessuna tappa con questo nome. Prova con la mappa.', en: 'No stop with that name. Try the map.' },
-  cityExtrasAhead: { it: 'Sei in anticipo: ecco qualche luogo in più, sempre all’aperto e gratis. Tieni d’occhio l’ora del ritrovo!', en: 'You’re ahead of schedule: here are a few more places, all outdoors and free. Keep an eye on the meeting time!' },
-  cityExtrasNormal: { it: 'Tappe facoltative, all’aperto e gratuite: solo se hai finito il percorso e c’è tempo prima del ritrovo.', en: 'Optional stops, outdoors and free: only if you’ve finished the route and there’s time before the meeting.' },
+  cityExtrasAhead: { it: 'Siete in anticipo: ecco qualche luogo in più, sempre all’aperto e gratis, se il tutor è d’accordo.', en: 'You’re ahead of schedule: here are a few more places, all outdoors and free, if your tutor agrees.' },
+  cityExtrasNormal: { it: 'Tappe facoltative, all’aperto e gratuite: solo se il gruppo ha finito il percorso e c’è ancora tempo.', en: 'Optional stops, outdoors and free: only if the group has finished the route and there’s still time.' },
   cityWorks: { it: 'Da vedere', en: 'What to see' },
   cityIntro: { it: 'Introduzione alla tappa', en: 'Stop introduction' },
   cityListen: { it: 'Ascolta il racconto', en: 'Listen to the story' },
@@ -273,7 +273,7 @@ export function TourHome() {
   const input = 'w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm'
   return (
     <div>
-      <MeetBanner s={s} />
+      {!city && <MeetBanner s={s} />}
       <div className="space-y-4 p-4">
         <header>
           <div className="text-3xl">{tour.emoji}</div>
@@ -282,6 +282,7 @@ export function TourHome() {
           <p className="mt-2 text-sm leading-relaxed text-slate-600">{t(tour.intro)}</p>
         </header>
 
+        {!city && (
         <section className="space-y-2 rounded-2xl bg-white p-4 ring-1 ring-black/5">
           <h2 className="text-sm font-bold tracking-wide text-navy uppercase">📝 {t(tx.notes)}</h2>
           <p className="text-xs text-slate-500">{t(tx.notesHint)}</p>
@@ -292,6 +293,7 @@ export function TourHome() {
             <input id="mp" className={input} placeholder={t(tx.meetPlaceHint)} value={s.meetPlace ?? ''} onChange={(e) => update({ meetPlace: e.target.value })} />
           </div>
         </section>
+        )}
 
         <div className="flex gap-2">
           <button
@@ -395,7 +397,7 @@ export function TourStop() {
 
   return (
     <div>
-      <MeetBanner s={s} />
+      {!city && <MeetBanner s={s} />}
       <article key={stop.id} className="space-y-4 p-4">
         <button onClick={() => nav(`/visite/${tour.id}`)} className="text-sm font-semibold text-un">← {t(tx.back)}</button>
         <header>
