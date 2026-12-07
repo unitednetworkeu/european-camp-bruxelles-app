@@ -78,7 +78,7 @@ function LangGate() {
     <div className="flex min-h-screen flex-col items-center justify-center gap-8 bg-navy px-6 text-center text-white">
       <div>
         <img src="/logo-large.png" alt="European Camp Bruxelles" width={300} height={124} className="mx-auto w-80 max-w-full drop-shadow-lg" />
-        <div className="mt-4 text-white/70">Bruxelles · Bruges · Gand · 2027</div>
+        <div className="mt-4 text-white/70">Bruxelles 2027</div>
       </div>
       <div className="w-full max-w-xs space-y-3">
         <p className="text-sm text-white/70">Scegli la lingua · Choose your language</p>

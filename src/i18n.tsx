@@ -44,8 +44,8 @@ export const ui = {
     en: 'The places of Brussels told by United Network. Watch the video, then open the in-depth card.',
   },
   homeWelcome: {
-    it: 'Benvenuti a Bruxelles, delegati! Qui trovate i video sui luoghi della capitale d’Europa, le visite guidate a piedi di Bruges e Gand e tanti giochi.',
-    en: 'Welcome to Brussels, delegates! Here you’ll find videos about the places of Europe’s capital, walking tours of Bruges and Ghent and lots of games.',
+    it: 'Benvenuti a Bruxelles, deputati! Qui trovate i video sui luoghi della capitale d’Europa, le visite guidate a piedi di Bruges e Gand e tanti giochi.',
+    en: 'Welcome to Brussels, MEPs! Here you’ll find videos about the places of Europe’s capital, walking tours of Bruges and Ghent and lots of games.',
   },
   videosCta: { it: 'I luoghi di Bruxelles, con scheda e quiz', en: 'The places of Brussels, with cards and quizzes' },
   toursCta: { it: 'Bruges · Gand: a piedi, con audioguida', en: 'Bruges · Ghent: on foot, with audio guide' },
