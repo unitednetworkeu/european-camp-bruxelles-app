@@ -57,6 +57,15 @@ export default defineConfig(({ mode }) => ({
                 },
               },
               {
+                urlPattern: /^https:\/\/upload\.wikimedia\.org\/.*/i,
+                handler: 'CacheFirst',
+                options: {
+                  cacheName: 'foto-tappe',
+                  expiration: { maxEntries: 80, maxAgeSeconds: 60 * 60 * 24 * 180 },
+                  cacheableResponse: { statuses: [0, 200] },
+                },
+              },
+              {
                 urlPattern: /^https:\/\/(images|collectionapi)\.metmuseum\.org\/.*/i,
                 handler: 'CacheFirst',
                 options: {

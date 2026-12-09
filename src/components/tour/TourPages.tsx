@@ -23,7 +23,7 @@ const tx = {
   legendExtra: { it: 'Extra facoltativi', en: 'Optional extras' },
   legendDone: { it: 'Completata', en: 'Done' },
   offline: { it: 'Prepara la visita offline', en: 'Get the tour ready offline' },
-  offlineHint: { it: 'Fallo con il wifi dell’hotel: scarica l’audioguida nella tua lingua e le immagini delle opere.', en: 'Do it on hotel wifi: downloads the audio guide in your language and the artwork images.' },
+  offlineHint: { it: 'Fallo con il wifi dell’hotel: scarica l’audioguida nella tua lingua e le foto delle tappe.', en: 'Do it on hotel wifi: downloads the audio guide in your language and the photos of the stops.' },
   offlineDone: { it: 'Pronto! Salvati sul telefono:', en: 'Ready! Saved on your phone:' },
   offlineAudio: { it: 'audio', en: 'audio' },
   offlineImages: { it: 'immagini', en: 'images' },
@@ -161,12 +161,32 @@ function audioMinutes(tour: Tour) {
   return Math.round(w / 145)
 }
 
+function StopPhotos({ photos, alt }: { photos: NonNullable<Tour['stops'][number]['photos']>; alt: string }) {
+  const { t } = useLang()
+  const [bad, setBad] = useState<string[]>([])
+  const list = photos.filter((p) => !bad.includes(p.src))
+  if (!list.length) return null
+  return (
+    <div className={`-mx-4 flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 ${list.length > 1 ? 'pb-1' : ''}`}>
+      {list.map((p) => (
+        <figure key={p.src} className={`m-0 shrink-0 snap-center overflow-hidden rounded-2xl bg-slate-200 ${list.length > 1 ? 'w-[88%]' : 'w-full'}`}>
+          <img src={p.src} alt={alt} loading="lazy" className="h-56 w-full object-cover" onError={() => setBad((b) => [...b, p.src])} />
+          <figcaption className="bg-slate-900 px-3 py-1 text-[10px] text-white/60">
+            {t({ it: 'Foto', en: 'Photo' })}{p.author ? `: ${p.author}` : ''} · {p.license === 'CC0' ? 'CC0' : t({ it: 'pubblico dominio', en: 'public domain' })} · <a href={p.page} target="_blank" rel="noreferrer" className="underline">Wikimedia Commons</a>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  )
+}
+
 function OfflinePrep({ tour }: { tour: Tour }) {
   const { t, lang } = useLang()
   const l = lang ?? 'it'
   const [done, setDone] = useState<{ a: number; i: number } | null>(null)
   const [prog, setProg] = useState<string | null>(null)
   const items = tour.stops.concat(tour.extras).flatMap((st) => st.works).filter((w) => w.met)
+  const nPhotos = items.length + tour.stops.concat(tour.extras).reduce((n, st) => n + (st.photos?.length ?? 0), 0)
   const audios = tour.stops.concat(tour.extras)
     .flatMap((st) => [st.audio, ...st.works.map((w) => w.audio)])
     .map((x) => (x ? audioSrc(x[l], l) : undefined))
@@ -186,13 +206,16 @@ function OfflinePrep({ tour }: { tour: Tour }) {
         ok++
       }
     }
+    for (const ph of tour.stops.concat(tour.extras).flatMap((st) => st.photos ?? [])) {
+      await new Promise<void>((res) => { const im = new Image(); im.onload = () => { ok++; res() }; im.onerror = () => res(); im.src = ph.src })
+    }
     for (const w of tour.stops.flatMap((st) => st.works)) {
       if (w.photo) await new Promise<void>((res) => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = w.photo!.src })
     }
     setDone({ a, i: ok }); setProg(null)
   }
-  if (!items.length && !audios.length) return null
-  const parts = done && [audios.length ? `${t(tx.offlineAudio)} ${done.a}/${audios.length}` : '', items.length ? `${t(tx.offlineImages)} ${done.i}/${items.length}` : ''].filter(Boolean).join(' · ')
+  if (!nPhotos && !audios.length) return null
+  const parts = done && [audios.length ? `${t(tx.offlineAudio)} ${done.a}/${audios.length}` : '', nPhotos ? `${t(tx.offlineImages)} ${done.i}/${nPhotos}` : ''].filter(Boolean).join(' · ')
   return (
     <section className="rounded-2xl bg-white p-4 text-center ring-1 ring-black/5">
       <button onClick={run} disabled={!!prog} className="w-full rounded-xl bg-un py-3 font-bold text-white disabled:opacity-60">
@@ -419,6 +442,8 @@ export function TourStop() {
             <p className="mt-2 rounded-lg bg-orange-100 px-3 py-2 text-sm text-orange-900">🟠 {t(tx.behind)} {-p} {t(tx.min)}. {t(tx.skipTip)}</p>
           )}
         </header>
+
+        {stop.photos && <StopPhotos photos={stop.photos} alt={t(stop.title)} />}
 
         <section className="rounded-2xl bg-white p-4 ring-1 ring-black/5">
           <h2 className="mb-1 text-sm font-bold tracking-wide text-navy uppercase">🧭 {t(tx.howTo)}</h2>

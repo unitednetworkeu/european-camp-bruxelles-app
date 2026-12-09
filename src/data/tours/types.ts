@@ -37,6 +37,8 @@ export type Stop = {
   works: Work[]
   games: Game[]
   ifClosed?: L
+  /** foto del luogo (CC0 / pubblico dominio), la prima è la principale */
+  photos?: import('./photos').Photo[]
 }
 
 export type Tour = {
