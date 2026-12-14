@@ -24,3 +24,6 @@ if ('serviceWorker' in navigator) {
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check() })
   window.addEventListener('load', check)
 }
+
+// video della prima versione (senza sottotitoli): liberano spazio sul telefono
+if ('caches' in window) caches.delete('ecb-video').catch(() => {})

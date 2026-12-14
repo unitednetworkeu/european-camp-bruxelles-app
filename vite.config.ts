@@ -40,7 +40,7 @@ export default defineConfig(({ mode }) => ({
                 urlPattern: ({ url }) => url.pathname.startsWith('/video/'),
                 handler: 'CacheFirst',
                 options: {
-                  cacheName: 'ecb-video',
+                  cacheName: 'ecb-video-v2',
                   rangeRequests: true,
                   expiration: { maxEntries: 40, maxAgeSeconds: 60 * 60 * 24 * 180 },
                   cacheableResponse: { statuses: [200] },
