@@ -22,6 +22,10 @@ EN_SUBS = [
     (r"\bHenry VIII\b", "Henry the Eighth"), (r"\bBCE\b", "B.C.E."), (r"\bCE\b", "C.E."),
     (r"\bUS\b", "U.S."), (r"\bUN\b", "U.N."), (r"\bMUN\b", "M.U.N."), (r"\bDNA\b", "D.N.A."),
     (r"\bLED\b", "L.E.D."), (r"\bTV\b", "T.V."), (r"\bCITES\b", "Cites"), (r"\bDART\b", "Dart"),
+    # Bruxelles, Bruges, Gand
+    (r"\bUNESCO\b", "Unesco"), (r"\bMEPs\b", "M.E.P.s"), (r"\bMEP\b", "M.E.P."), (r"\bEU\b", "E.U."),
+    (r"\bCharles V\b", "Charles the Fifth"), (r"\bPhilip II\b", "Philip the Second"), (r"\bLouis XIV\b", "Louis the Fourteenth"),
+    (r"\bLeopold I\b", "Leopold the First"), (r"\bc\. (\d)", r"circa \1"),
 ]
 
 

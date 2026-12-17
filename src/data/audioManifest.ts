@@ -1,6 +1,6 @@
 // Generato da scripts/build-manifest.mjs: elenco degli MP3 presenti in public/audio/<lingua>/
 // Voci: italiano Google Chirp 3 HD "Orus" (scripts/genera-audio-it-google.py), inglese Kokoro "Heart" (af_heart)
 export const audioFiles: Record<'it' | 'en', Set<string>> = {
-  it: new Set([]),
-  en: new Set([]),
+  it: new Set(['14hax5z', '15gyr60', '1af0vwa', '1avrbt', '1cpo7ef', '1cxnnb7', '1dxg200', '1ekea1j', '1f9y9ti', '1i0zbg9', '1i5qjf1', '1i80rf6', '1in6xcf', '1nlcy1m', '1qrtdey', '1r5acxa', '1r92c87', '1s1g901', '1sxlus5', '1y7dzmm', '1y8a1g5', '3qp20i', '46t9aa', '5wp774', '7ku8hr', '7xpurr', '9bxufz', 'bniz1p', 'cn1nxk', 'e38m7g', 'fhsok6', 'fk02hw', 'fvyn87', 'n092mf', 'p5cd9v', 'p99try', 'pbkjzq', 'pjvzb0', 'qugmw2', 'rp533g', 'rqv8rg', 'sgrmtu', 'sn0yfl', 't8uh92', 'x3d5zm', 'yqwunl', 'zicnv9']),
+  en: new Set(['102p9p3', '13gg51h', '145w7zq', '178e4er', '183zoii', '1a6v3ai', '1bjhlzn', '1c6hakd', '1dy1k6r', '1e1alvj', '1e36bxe', '1f7ghl5', '1fxyd5o', '1ih8ll3', '1o4j8nz', '1p90x9r', '1roezr2', '1sx694i', '1tvzi09', '1unjw5p', '1uvmnty', '1wptosi', '2g5knw', '2kz93c', '3wclim', '45amzj', '56vhaq', '60chsf', '78ryt8', '7i2q3a', '8rpti5', '8yj2v3', 'ajkd4v', 'cphapr', 'dh8asm', 'ekczmc', 'h3wzd1', 'hawhfe', 'iysek2', 'mltjg1', 'q7y1pg', 'qeukvz', 'ui9m9h', 'uqppg7', 'w8gqs2', 'yjooow', 'yvq24a']),
 }

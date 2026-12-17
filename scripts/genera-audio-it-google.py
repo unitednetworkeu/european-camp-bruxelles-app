@@ -10,6 +10,9 @@ IT_ORD = {"1": "primo", "79": "settantanovesimo", "80": "ottantesimo", "86": "ot
 SUBS = [
     (r"\bRamses II\b", "Ramses secondo"), (r"\bEnrico VIII\b", "Enrico ottavo"),
     (r"\bIV secolo\b", "quarto secolo"), (r"\bXII secolo\b", "dodicesimo secolo"),
+    # Bruxelles, Bruges, Gand
+    (r"\bCarlo V\b", "Carlo quinto"), (r"\bFilippo II\b", "Filippo secondo"), (r"\bLeopoldo I\b", "Leopoldo primo"),
+    (r"\bXII\b", "dodicesimo"), (r"\bUNESCO\b", "Unesco"),
 ]
 
 
